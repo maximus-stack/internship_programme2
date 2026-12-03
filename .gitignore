@@ -1,0 +1,31 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python-generated files
+__pycache__/
+*.pyc
+*.pyo
+
+# Automated test cache
+.pytest_cache/
+.coverage
+
+# Credentials and environment variables
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Generated reports and evidence
+reports/
+evidence/
+
+# Editor configuration
+.vscode/
+
+# Operating system files
+Thumbs.db
+.DS_Store
