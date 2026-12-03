@@ -147,3 +147,27 @@ def test_invalid_file_encoding(tmp_path):
 
     with pytest.raises(UnicodeError):
         parse_log_file(source)
+
+
+def test_excessive_json_nesting(tmp_path):
+    source = tmp_path / "nested.jsonl"
+
+    malformed = "[" * 10000 + "]" * 10000
+
+    valid = json.dumps({
+        "timestamp": "2026-12-03T09:00:00Z",
+        "event_id": 4625,
+        "account": "admin",
+        "source_ip": "192.168.56.105",
+    })
+
+    source.write_text(
+        malformed + "\n" + valid + "\n",
+        encoding="utf-8",
+    )
+
+    result = parse_log_file(source)
+
+    assert result["summary"]["total_records"] == 2
+    assert result["summary"]["malformed_records"] == 1
+    assert result["summary"]["failed_logons"] == 1

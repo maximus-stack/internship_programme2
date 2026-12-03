@@ -3,7 +3,7 @@ import argparse
 import json
 import os
 import sys
-import time
+from time import sleep
 import uuid
 
 import requests
@@ -85,7 +85,7 @@ def request_page(session, params):
             file=sys.stderr,
         )
 
-        time.sleep(0.5 * (2 ** (attempt - 1)))
+        sleep(0.5 * (2 ** (attempt - 1)))
 
 
 def fetch_reputation(mode="normal"):
@@ -140,6 +140,7 @@ def fetch_reputation(mode="normal"):
                 if (
                     not isinstance(item, dict)
                     or not isinstance(item.get("source_ip"), str)
+                    or not isinstance(item.get("risk"), str)
                     or item.get("risk") not in {
                         "low", "medium", "high"
                     }

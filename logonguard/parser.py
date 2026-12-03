@@ -76,7 +76,7 @@ def parse_log_file(file_path):
 
             try:
                 record = json.loads(line)
-            except json.JSONDecodeError:
+            except (ValueError, RecursionError):
                 malformed_records += 1
 
                 errors.append({

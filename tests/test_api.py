@@ -25,7 +25,7 @@ def local_api(monkeypatch):
     )
 
     monkeypatch.setattr(
-        api_client.time, "sleep",
+        api_client, "sleep",
         lambda seconds: None
     )
 
@@ -197,5 +197,33 @@ def test_invalid_api_response(local_api, monkeypatch):
     with pytest.raises(
         api_client.APIError,
         match="Invalid API response structure",
+    ):
+        api_client.fetch_reputation()
+
+
+@pytest.mark.parametrize(
+    "invalid_risk",
+    [[], {}, None, 123],
+)
+def test_invalid_risk_type(
+    local_api, monkeypatch, invalid_risk
+):
+    monkeypatch.setattr(
+        api_client,
+        "request_page",
+        lambda session, params: {
+            "items": [
+                {
+                    "source_ip": "192.168.56.105",
+                    "risk": invalid_risk,
+                }
+            ],
+            "next_page": None,
+        },
+    )
+
+    with pytest.raises(
+        api_client.APIError,
+        match="Invalid reputation record",
     ):
         api_client.fetch_reputation()
