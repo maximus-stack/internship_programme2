@@ -1,0 +1,9 @@
+
+{"timestamp":"2026-12-03T10:00:00Z","event_id":4625,"account":"administrator","source_ip":"192.168.56.105"}
+This is not a valid JSON record
+{"timestamp":"2026-12-03T10:01:00Z","event_id":4625,"source_ip":"192.168.56.110"}
+{"timestamp":"2026-12-03T10:02:00Z","event_id":4625,"account":"lab.admin","source_ip":"invalid-ip"}
+{"timestamp":"2026-12-03T10:03:00Z","event_id":4625,"account":"svc.lab","source_ip":"192.168.56.120"}
+{"timestamp":"2026-12-03T10:04:00Z","event_id":4625,"account":"","source_ip":"192.168.56.105"}
+{"timestamp":"2026-12-03T10:05:00Z","event_id":4624,"account":"MJones","source_ip":"192.168.56.105"}
+{"timestamp":"2026-12-03T10:06:00Z","event_id":4625,"account":"administrator","source_ip":"192.168.56.105"}
