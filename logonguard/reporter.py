@@ -8,7 +8,9 @@ def export_json(result, output_path):
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with output_path.open("w", encoding="utf-8", newline="\n") as file:
+    with output_path.open(
+        "w", encoding="utf-8", newline="\n"
+    ) as file:
         json.dump(
             result,
             file,
@@ -21,8 +23,9 @@ def export_json(result, output_path):
 
 
 def safe_csv_value(value):
-    if isinstance(value, str) and value.lstrip().startswith(
-        ("=", "+", "-", "@")
+    if isinstance(value, str) and (
+        value.lstrip().startswith(("=", "+", "-", "@"))
+        or value.startswith(("\t", "\r", "\n"))
     ):
         return "'" + value
 
@@ -38,6 +41,9 @@ def export_csv(result, output_path):
         "source_ip",
         "failed_attempts",
     ]
+
+    if "api_enrichment" in result:
+        fieldnames.append("risk")
 
     with output_path.open(
         "w",
@@ -55,7 +61,7 @@ def export_csv(result, output_path):
 
         for group in result["groups"]:
             writer.writerow({
-                field: safe_csv_value(group[field])
+                field: safe_csv_value(group.get(field, ""))
                 for field in fieldnames
             })
 
